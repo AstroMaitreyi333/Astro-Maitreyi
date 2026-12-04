@@ -1,0 +1,122 @@
+[
+  {
+    "id": "table.IndirectBooking",
+    "label": "Create table \"IndirectBooking\"",
+    "summary": "Creates table \"IndirectBooking\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "IndirectBooking"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"IndirectBooking\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"IndirectBooking\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"IndirectBooking\"",
+        "sql": "CREATE TABLE \"public\".\"IndirectBooking\" (\n  \"astrologerId\" text NOT NULL,\n  \"callType\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"customerName\" text NOT NULL,\n  \"endsAt\" timestamptz(3) NOT NULL,\n  \"id\" text NOT NULL,\n  \"startsAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"IndirectBooking_callType_check_b6916e36\" CHECK (\"callType\" IN ('normal', 'urgent', 'subscription'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"IndirectBooking\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"IndirectBooking\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.IndirectBooking.IndirectBooking_astrologerId_idx_e78e3c7e",
+    "label": "Create index \"IndirectBooking_astrologerId_idx_e78e3c7e\" on \"IndirectBooking\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "IndirectBooking_astrologerId_idx_e78e3c7e",
+        "table": "IndirectBooking"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"IndirectBooking_astrologerId_idx_e78e3c7e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"IndirectBooking_astrologerId_idx_e78e3c7e\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"IndirectBooking_astrologerId_idx_e78e3c7e\"",
+        "sql": "CREATE INDEX \"IndirectBooking_astrologerId_idx_e78e3c7e\" ON \"public\".\"IndirectBooking\" (\"astrologerId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"IndirectBooking_astrologerId_idx_e78e3c7e\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"IndirectBooking_astrologerId_idx_e78e3c7e\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.IndirectBooking.IndirectBooking_astrologerId_fkey",
+    "label": "Add foreign key \"IndirectBooking_astrologerId_fkey\" on \"IndirectBooking\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "IndirectBooking_astrologerId_fkey",
+        "table": "IndirectBooking"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"IndirectBooking_astrologerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "IndirectBooking_astrologerId_fkey",
+          "public",
+          "\"public\".\"IndirectBooking\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"IndirectBooking_astrologerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"IndirectBooking\"\nADD CONSTRAINT \"IndirectBooking_astrologerId_fkey\"\nFOREIGN KEY (\"astrologerId\")\nREFERENCES \"public\".\"Astrologer\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"IndirectBooking_astrologerId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "IndirectBooking_astrologerId_fkey",
+          "public",
+          "\"public\".\"IndirectBooking\""
+        ]
+      }
+    ]
+  }
+]

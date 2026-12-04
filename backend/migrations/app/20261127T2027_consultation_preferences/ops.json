@@ -1,0 +1,293 @@
+[
+  {
+    "id": "table.AstrologerApplication",
+    "label": "Create table \"AstrologerApplication\"",
+    "summary": "Creates table \"AstrologerApplication\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "AstrologerApplication"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"AstrologerApplication\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AstrologerApplication\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"AstrologerApplication\"",
+        "sql": "CREATE TABLE \"public\".\"AstrologerApplication\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"introduction\" text NOT NULL,\n  \"name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"AstrologerApplication\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AstrologerApplication\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Astrologer.acceptsNormal",
+    "label": "Add column \"acceptsNormal\" to \"Astrologer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "acceptsNormal",
+        "table": "Astrologer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"acceptsNormal\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Astrologer",
+          "acceptsNormal"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"acceptsNormal\"",
+        "sql": "ALTER TABLE \"public\".\"Astrologer\" ADD COLUMN \"acceptsNormal\" bool DEFAULT true NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"acceptsNormal\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Astrologer",
+          "acceptsNormal"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Astrologer.acceptsSubscription",
+    "label": "Add column \"acceptsSubscription\" to \"Astrologer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "acceptsSubscription",
+        "table": "Astrologer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"acceptsSubscription\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Astrologer",
+          "acceptsSubscription"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"acceptsSubscription\"",
+        "sql": "ALTER TABLE \"public\".\"Astrologer\" ADD COLUMN \"acceptsSubscription\" bool DEFAULT true NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"acceptsSubscription\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Astrologer",
+          "acceptsSubscription"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Astrologer.acceptsUrgent",
+    "label": "Add column \"acceptsUrgent\" to \"Astrologer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "acceptsUrgent",
+        "table": "Astrologer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"acceptsUrgent\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Astrologer",
+          "acceptsUrgent"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"acceptsUrgent\"",
+        "sql": "ALTER TABLE \"public\".\"Astrologer\" ADD COLUMN \"acceptsUrgent\" bool DEFAULT true NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"acceptsUrgent\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Astrologer",
+          "acceptsUrgent"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Astrologer.description",
+    "label": "Add column \"description\" to \"Astrologer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "description",
+        "table": "Astrologer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"description\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Astrologer",
+          "description"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"description\"",
+        "sql": "ALTER TABLE \"public\".\"Astrologer\" ADD COLUMN \"description\" text DEFAULT '' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"description\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Astrologer",
+          "description"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Review.isPublic",
+    "label": "Add column \"isPublic\" to \"Review\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "isPublic",
+        "table": "Review"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"isPublic\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Review",
+          "isPublic"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"isPublic\"",
+        "sql": "ALTER TABLE \"public\".\"Review\" ADD COLUMN \"isPublic\" bool DEFAULT false NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"isPublic\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Review",
+          "isPublic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.AstrologerApplication.AstrologerApplication_email_key",
+    "label": "Add unique constraint on \"AstrologerApplication\" (email)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "AstrologerApplication_email_key",
+        "table": "AstrologerApplication"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"AstrologerApplication_email_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AstrologerApplication_email_key",
+          "public",
+          "\"public\".\"AstrologerApplication\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"AstrologerApplication_email_key\"",
+        "sql": "ALTER TABLE \"public\".\"AstrologerApplication\" ADD CONSTRAINT \"AstrologerApplication_email_key\" UNIQUE (\"email\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"AstrologerApplication_email_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AstrologerApplication_email_key",
+          "public",
+          "\"public\".\"AstrologerApplication\""
+        ]
+      }
+    ]
+  }
+]

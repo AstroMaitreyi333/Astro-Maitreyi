@@ -1,0 +1,17 @@
+{
+  "name": "astromaitreyi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix backend run build",
+    "start": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "db:verify": "npm --prefix backend run db:verify",
+    "db:seed": "npm --prefix backend run seed"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.17"
+  }
+}

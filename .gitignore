@@ -1,0 +1,33 @@
+# Local dependencies and generated output
+node_modules/
+dist/
+dist-ssr/
+dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Local credentials (only placeholder examples belong in Git)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local
+
+# Logs, editor state and local recovery files
+logs/
+*.log
+*.bundle
+*.dump
+*.sql.gz
+*.bak
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.neon

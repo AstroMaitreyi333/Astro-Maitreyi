@@ -1,0 +1,254 @@
+[
+  {
+    "id": "column.public.AstrologerApplication.experienceYears",
+    "label": "Add column \"experienceYears\" to \"AstrologerApplication\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "experienceYears",
+        "table": "AstrologerApplication"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"experienceYears\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "experienceYears"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"experienceYears\"",
+        "sql": "ALTER TABLE \"public\".\"AstrologerApplication\" ADD COLUMN \"experienceYears\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"experienceYears\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "experienceYears"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.AstrologerApplication.hasPhoto",
+    "label": "Add column \"hasPhoto\" to \"AstrologerApplication\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "hasPhoto",
+        "table": "AstrologerApplication"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"hasPhoto\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "hasPhoto"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"hasPhoto\"",
+        "sql": "ALTER TABLE \"public\".\"AstrologerApplication\" ADD COLUMN \"hasPhoto\" bool DEFAULT false NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"hasPhoto\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "hasPhoto"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.AstrologerApplication.languages",
+    "label": "Add column \"languages\" to \"AstrologerApplication\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "languages",
+        "table": "AstrologerApplication"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"languages\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "languages"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"languages\"",
+        "sql": "ALTER TABLE \"public\".\"AstrologerApplication\" ADD COLUMN \"languages\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"languages\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "languages"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.AstrologerApplication.phone",
+    "label": "Add column \"phone\" to \"AstrologerApplication\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "phone",
+        "table": "AstrologerApplication"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"phone\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "phone"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"phone\"",
+        "sql": "ALTER TABLE \"public\".\"AstrologerApplication\" ADD COLUMN \"phone\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"phone\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "phone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.AstrologerApplication.photo",
+    "label": "Add column \"photo\" to \"AstrologerApplication\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "photo",
+        "table": "AstrologerApplication"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"photo\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "photo"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"photo\"",
+        "sql": "ALTER TABLE \"public\".\"AstrologerApplication\" ADD COLUMN \"photo\" bytea"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"photo\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "photo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.AstrologerApplication.specialities",
+    "label": "Add column \"specialities\" to \"AstrologerApplication\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "specialities",
+        "table": "AstrologerApplication"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"specialities\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "specialities"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"specialities\"",
+        "sql": "ALTER TABLE \"public\".\"AstrologerApplication\" ADD COLUMN \"specialities\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"specialities\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AstrologerApplication",
+          "specialities"
+        ]
+      }
+    ]
+  }
+]
