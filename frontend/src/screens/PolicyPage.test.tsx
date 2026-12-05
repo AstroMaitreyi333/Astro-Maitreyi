@@ -4,6 +4,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import PolicyPage from './PolicyPage'
+import { PolicyLinks } from '../components/PolicyLinks'
 
 const settings = {
   normalPricePaise: 0,
@@ -34,29 +35,24 @@ describe('PolicyPage', () => {
     ['contact', 'Contact us'],
     ['privacy', 'Privacy policy'],
     ['refunds', 'Cancellation and refunds'],
-    ['shipping', 'Shipping policy'],
     ['terms', 'Terms and conditions'],
-  ] as const)('shows real copy and the appropriate date visibility on the %s page', (kind, title) => {
+  ] as const)('shows real copy without a last-updated date on the %s page', (kind, title) => {
     render(<MemoryRouter><PolicyPage kind={kind} /></MemoryRouter>)
 
     expect(screen.getByRole('heading', { name: title })).toBeDefined()
-    if (kind === 'about' || kind === 'contact' || kind === 'privacy' || kind === 'terms') {
-      expect(screen.queryByText(/Last updated:/)).toBeNull()
-    } else {
-      expect(screen.getByText('Last updated: 2026-12-01')).toBeDefined()
-    }
+    expect(screen.queryByText(/Last updated:/)).toBeNull()
     expect(document.body.textContent).not.toMatch(/\[owner:|GSTIN|Shashank Pokhariyal/i)
     for (const link of screen.getAllByRole('link', { name: 'support@astromaitreyi.com' })) {
       expect(link.getAttribute('href')).toBe('mailto:support@astromaitreyi.com')
     }
   })
 
-  it('explains digital delivery for every call type', () => {
-    render(<MemoryRouter><PolicyPage kind="shipping" /></MemoryRouter>)
-
-    expect(screen.getByText(/Nothing is shipped and there are no delivery charges/)).toBeDefined()
-    expect(screen.getByText(/Normal consultation is delivered as an audio call inside the app/)).toBeDefined()
-    expect(screen.getByText(/Urgent or Subscription consultation is delivered by phone/)).toBeDefined()
+  it('keeps the remaining footer links without Shipping', () => {
+    render(<MemoryRouter><PolicyLinks /></MemoryRouter>)
+    expect(screen.queryByRole('link', { name: 'Shipping' })).toBeNull()
+    expect(screen.getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
+      '/terms', '/privacy', '/refunds', '/contact', '/about', '/pricing',
+    ])
   })
 
   it('includes the terms disclaimer, account rules and consumer grievance timing', () => {
@@ -103,7 +99,7 @@ describe('PolicyPage', () => {
     expect(screen.getAllByText(/Via a phone call/)).toHaveLength(2)
     expect(screen.getAllByText(/15 minutes/)).toHaveLength(3)
     expect(screen.getByText(/inclusive of applicable taxes, if any/)).toBeDefined()
-    expect(screen.getByText('Last updated: 2026-12-01')).toBeDefined()
+    expect(screen.queryByText(/Last updated:/)).toBeNull()
   })
 
   it('keeps the public Pricing page usable when Settings cannot load', async () => {

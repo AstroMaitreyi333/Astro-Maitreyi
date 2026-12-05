@@ -3,11 +3,10 @@ import { Link } from 'react-router-dom'
 import { publicApi, type PublicSettings } from '../api/public'
 import { Button, Card, PageHeader, Skeleton } from '../components'
 
-export type PolicyPageKind = 'about' | 'contact' | 'pricing' | 'privacy' | 'refunds' | 'shipping' | 'terms'
+export type PolicyPageKind = 'about' | 'contact' | 'pricing' | 'privacy' | 'refunds' | 'terms'
 
 type PolicyPageProps = { kind: PolicyPageKind }
 
-const LAST_UPDATED = '2026-12-01'
 const supportEmail = 'support@astromaitreyi.com'
 
 function formatRupees(paise: number) {
@@ -18,12 +17,11 @@ function formatRupees(paise: number) {
   }).format(paise / 100)
 }
 
-function PolicyLayout({ children, title, showLastUpdated = true }: { children: ReactNode; title: string; showLastUpdated?: boolean }) {
+function PolicyLayout({ children, title }: { children: ReactNode; title: string }) {
   return (
     <section className="policy-page screen">
       <PageHeader title={title} />
       <div className="policy-page__content">
-        {showLastUpdated && <p className="policy-page__eyebrow">Last updated: {LAST_UPDATED}</p>}
         {children}
       </div>
       <Link className="button button--secondary policy-page__home" to="/">Back to Home</Link>
@@ -45,7 +43,7 @@ function ComplaintTiming() {
 
 function TermsPage() {
   return (
-    <PolicyLayout title="Terms and conditions" showLastUpdated={false}>
+    <PolicyLayout title="Terms and conditions">
       <p>These terms govern your use of Astromaitreyi. By using the app, creating an account or booking a call, you agree to these terms.</p>
 
       <PolicySection title="Eligibility">
@@ -108,7 +106,7 @@ function TermsPage() {
 
 function PrivacyPage() {
   return (
-    <PolicyLayout title="Privacy policy" showLastUpdated={false}>
+    <PolicyLayout title="Privacy policy">
       <p>We handle personal data in line with applicable Indian law, including the Digital Personal Data Protection Act, 2023, the Information Technology Act, 2000 and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011.</p>
 
       <PolicySection title="Data we collect">
@@ -215,30 +213,9 @@ function RefundsPage() {
   )
 }
 
-function ShippingPage() {
-  return (
-    <PolicyLayout title="Shipping policy">
-      <p>Astromaitreyi provides digital consultation services. Nothing is shipped and there are no delivery charges.</p>
-      <PolicySection title="How the service is delivered">
-        <ul>
-          <li>A Normal consultation is delivered as an audio call inside the app at the booked time.</li>
-          <li>An Urgent or Subscription consultation is delivered by phone. The astrologer calls the number saved in your account at the booked time.</li>
-          <li>Subscription credits are added to your account after a successful pack payment. One credit is used for the Subscription booking made during that purchase.</li>
-        </ul>
-      </PolicySection>
-      <PolicySection title="When delivery happens">
-        <p>Your booking confirmation and History show the scheduled time in IST. You are responsible for being available, having a working internet connection for an in-app call, and keeping the saved phone reachable for a phone call.</p>
-      </PolicySection>
-      <PolicySection title="Delivery help">
-        <p>If the service was not delivered, contact <SupportEmail />. The Cancellation and refunds policy explains the current refund process.</p>
-      </PolicySection>
-    </PolicyLayout>
-  )
-}
-
 function ContactPage() {
   return (
-    <PolicyLayout title="Contact us" showLastUpdated={false}>
+    <PolicyLayout title="Contact us">
       <p>Contact us for help with an account, booking, payment, refund, privacy request, blog concern or complaint. Never send passwords, payment PINs or one-time passwords.</p>
       <PolicySection title="Customer care"><p>Email <SupportEmail />.</p></PolicySection>
       <PolicySection title="Complaints">
@@ -251,7 +228,7 @@ function ContactPage() {
 
 function AboutPage() {
   return (
-    <PolicyLayout title="About us" showLastUpdated={false}>
+    <PolicyLayout title="About us">
       <p>At Astromaitreyi, we offer personalised Vedic astrology consultations focused on your birth chart, planetary combinations and individual concerns.</p>
       <PolicySection title="What we offer">
         <p>Normal consultations are free audio calls inside the app. Urgent consultations and calls booked with Subscription credits are phone calls from the selected astrologer at the scheduled time. Explore Janam Kundli analysis, career questions and Kundali matching, or read articles by our astrologers.</p>
@@ -321,6 +298,5 @@ export default function PolicyPage({ kind }: PolicyPageProps) {
   if (kind === 'pricing') return <PricingPage />
   if (kind === 'privacy') return <PrivacyPage />
   if (kind === 'refunds') return <RefundsPage />
-  if (kind === 'shipping') return <ShippingPage />
   return <TermsPage />
 }

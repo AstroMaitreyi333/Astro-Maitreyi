@@ -186,7 +186,6 @@ const policyPages: PolicyPageKind[] = [
   'terms',
   'privacy',
   'refunds',
-  'shipping',
   'contact',
   'about',
   'pricing',

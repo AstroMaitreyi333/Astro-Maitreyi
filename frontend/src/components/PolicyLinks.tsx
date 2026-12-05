@@ -4,7 +4,6 @@ const links = [
   ['/terms', 'Terms'],
   ['/privacy', 'Privacy'],
   ['/refunds', 'Cancellation & Refunds'],
-  ['/shipping', 'Shipping'],
   ['/contact', 'Contact us'],
   ['/about', 'About us'],
   ['/pricing', 'Pricing'],
