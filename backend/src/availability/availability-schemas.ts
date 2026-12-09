@@ -31,8 +31,10 @@ export const dayHours = z.array(z.object({ startTime: clockTime, endTime: clockT
       }
     }
   });
-export const datedHoursSchema = calendarQuery.extend({ hours: dayHours });
+export const callTypeHours = z.object({ normal: dayHours, urgent: dayHours, subscription: dayHours }).strict();
+export const datedHoursSchema = calendarQuery.extend({ hours: callTypeHours });
 export type DatedHours = z.infer<typeof datedHoursSchema>;
+export type CallTypeHours = z.infer<typeof callTypeHours>;
 
 export const slotParamsSchema = z.object({ id: z.string().uuid() }).strict();
 export const slotQuerySchema = z

@@ -24,7 +24,11 @@ describe('AvailabilityEditor', () => {
       const date = String(input).split('date=')[1]
       return response({ availability: init?.method === 'PUT'
         ? { ...JSON.parse(String(init.body)), displacedBookingCount: 0 }
-        : { date, hours: [{ startTime: '09:00', endTime: '12:00' }] } })
+        : { date, hours: {
+          normal: [{ startTime: '09:00', endTime: '12:00' }],
+          urgent: [],
+          subscription: [],
+        } } })
     })
     vi.stubGlobal('fetch', fetchMock)
     const user = userEvent.setup()
@@ -37,8 +41,12 @@ describe('AvailabilityEditor', () => {
     await user.click(screen.getByRole('button', { name: 'Save availability' }))
     expect(await screen.findByText('Availability saved.')).toBeDefined()
     const put = fetchMock.mock.calls.find(([, init]) => init?.method === 'PUT')
-    expect(JSON.parse(String(put?.[1]?.body))).toEqual({ date: '2028-02-29', hours: [
-      { startTime: '09:00', endTime: '12:00' }, { startTime: '13:00', endTime: '17:00' },
-    ] })
+    expect(JSON.parse(String(put?.[1]?.body))).toEqual({ date: '2028-02-29', hours: {
+      normal: [
+        { startTime: '09:00', endTime: '12:00' }, { startTime: '13:00', endTime: '17:00' },
+      ],
+      urgent: [],
+      subscription: [],
+    } })
   })
 })

@@ -1,6 +1,6 @@
 import "temporal-polyfill/global";
 import { db } from "../prisma/db";
-import { dayHours } from "./availability-schemas";
+import { callTypeHours, dayHours } from "./availability-schemas";
 import type {
   AvailabilityExceptionInput,
   AvailabilityRuleInput,
@@ -208,7 +208,15 @@ function timeText(value: { toString(options?: { smallestUnit: "minute" }): strin
 }
 
 // Honour previously published weekly hours for the booking window open at the switch.
-export async function loadCalendar(astrologerId: string, start: Temporal.PlainDate, end: Temporal.PlainDate, cutover: Temporal.Instant) {
+function savedHoursForType(value: unknown, callType: CallType) {
+  const byType = callTypeHours.safeParse(value);
+  if (byType.success) return byType.data[callType];
+  // Older date schedules stored one shared array; keep those hours active for every call type.
+  const legacy = dayHours.safeParse(value);
+  return legacy.success ? legacy.data : [];
+}
+
+export async function loadCalendar(astrologerId: string, start: Temporal.PlainDate, end: Temporal.PlainDate, cutover: Temporal.Instant, callType: CallType = "normal") {
   const lastWeeklyDay = cutover.toZonedDateTimeISO(APP_TIME_ZONE).toPlainDate().add({ days: 13 });
   const [rules, exceptions, saved] = await Promise.all([
     Temporal.PlainDate.compare(start, lastWeeklyDay) <= 0
@@ -219,7 +227,7 @@ export async function loadCalendar(astrologerId: string, start: Temporal.PlainDa
     db.orm.public.DatedAvailability.select("date", "hours").where({ astrologerId })
       .where(row => row.date.gte(start)).where(row => row.date.lte(end)).all(),
   ]);
-  const explicit = new Map(saved.map(row => [row.date.toString(), dayHours.parse(row.hours)]));
+  const explicit = new Map(saved.map(row => [row.date.toString(), savedHoursForType(row.hours, callType)]));
   const weekly = rules.map(row => ({ weekday: row.weekday, startTime: timeText(row.startTime), endTime: timeText(row.endTime) }));
   const legacy = exceptions.map(row => ({ date: row.date.toString(), kind: row.kind,
     startTime: row.startTime && timeText(row.startTime), endTime: row.endTime && timeText(row.endTime) }));
@@ -270,7 +278,7 @@ export class DatabaseSlotService implements SlotService {
         "urgentDurationMin",
         "subscriptionDurationMin",
       ).first({ id: 1 }),
-      loadCalendar(input.astrologerId, startDate, endDate, astrologer.calendarStartedAt),
+      loadCalendar(input.astrologerId, startDate, endDate, astrologer.calendarStartedAt, input.callType),
       db.orm.public.Booking.select(
         "startsAt",
         "endsAt",

@@ -1,7 +1,9 @@
 import type { AstrologerBooking, BookingSections } from './booking-history'
 
 export type DayRange = { startTime: string; endTime: string }
-export type AvailabilityInput = { date: string; hours: DayRange[] }
+export type CallType = 'normal' | 'urgent' | 'subscription'
+export type AvailabilityByCallType = Record<CallType, DayRange[]>
+export type AvailabilityInput = { date: string; hours: AvailabilityByCallType }
 
 export type SavedAvailability = AvailabilityInput & {
   displacedBookingCount: number
