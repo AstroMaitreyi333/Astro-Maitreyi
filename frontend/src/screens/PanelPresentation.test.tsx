@@ -69,7 +69,9 @@ describe('Restyled staff workspaces', () => {
     vi.spyOn(astrologerApi, 'session').mockResolvedValue({
       authenticated: true, astrologer: { id: 'guide', displayName: 'Guide' }, mustChangePassword: false,
     })
-    vi.spyOn(astrologerApi, 'getAvailability').mockResolvedValue({ date: '2026-12-03', hours: [] })
+    vi.spyOn(astrologerApi, 'getAvailability').mockResolvedValue({ date: '2026-12-03', hours: {
+      normal: [], urgent: [], subscription: [],
+    } })
     const getBookings = vi.spyOn(astrologerApi, 'getBookings').mockResolvedValue({ upcoming: [], past: [] })
     render(<MemoryRouter><AstrologerPage /></MemoryRouter>)
     expect(await screen.findByRole('heading', { level: 1, name: 'Astrologer panel' })).toBeDefined()
