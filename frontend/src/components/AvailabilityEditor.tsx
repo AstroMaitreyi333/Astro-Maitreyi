@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { AstrologerApiError, astrologerApi, type AvailabilityByCallType, type CallType, type DayRange } from '../api/astrologer'
+import { AstrologerApiError, astrologerApi, type AvailabilityByCallType, type CallType } from '../api/astrologer'
 import { bookingDayInIst } from '../booking-display'
 import { Button } from './Button'
 import { Card } from './Card'
