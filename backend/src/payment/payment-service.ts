@@ -2,6 +2,7 @@ import { isUniqueConstraintError } from "../prisma/unique-constraint";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import "temporal-polyfill/global";
 import { db } from "../prisma/db";
+import { notifyBooking } from "../booking/booking-email";
 import { isBookingOverlapConstraintError } from "../booking/booking-service";
 import {
   razorpayGateway,
@@ -378,6 +379,11 @@ export class DefaultPaymentService {
         eventId,
       });
       if (outcome.kind === "confirmed") {
+        if (stored.status !== "paid") {
+          await notifyBooking({ id: outcome.booking.id, astrologerId: outcome.booking.astrologerId,
+            callType: outcome.booking.callType, startsAt: outcome.booking.startsAt,
+            endsAt: outcome.booking.endsAt, userId: stored.userId });
+        }
         return {
           status: "confirmed",
           booking: publicBooking(outcome.booking),

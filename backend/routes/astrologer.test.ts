@@ -58,7 +58,9 @@ function fakeSessions(resolved: ResolvedSession | null = astrologerSession): Ses
 
 function fakeAvailability(): AvailabilityService {
   return {
-    getAvailability: vi.fn(async (_id, date) => ({ date, hours: [] })),
+    getAvailability: vi.fn(async (_id, date) => ({ date, hours: {
+      normal: [], urgent: [], subscription: [],
+    } })),
     saveAvailability: vi.fn(async (_id, input) => ({
       ...input,
       displacedBookingCount: 0,

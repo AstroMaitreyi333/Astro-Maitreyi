@@ -7,6 +7,7 @@ import {
   type SlotService,
 } from "../availability/slot-service";
 import { db } from "../prisma/db";
+import { notifyBooking } from "../booking/booking-email";
 import type { CreateIndirectBookingInput } from "./indirect-booking-schemas";
 
 export type IndirectBooking = {
@@ -140,6 +141,8 @@ export class DefaultIndirectBookingService implements IndirectBookingService {
     const names = await this.repository.namesForAstrologers([input.astrologerId]);
     const astrologerName = names.get(input.astrologerId);
     if (!astrologerName) throw new IndirectBookingNotFoundError("Astrologer not found.");
+    await notifyBooking({ id: row.id, astrologerId: row.astrologerId, callType: row.callType,
+      startsAt: row.startsAt, endsAt: row.endsAt, customerName: row.customerName });
     return toIndirectBooking(row, astrologerName);
   }
 

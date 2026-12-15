@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import "temporal-polyfill/global";
 import { db } from "../prisma/db";
+import { notifyBooking } from "./booking-email";
 import {
   APP_TIME_ZONE,
   SlotAstrologerNotFoundError,
@@ -375,7 +376,11 @@ export class DefaultBookingService implements BookingService {
           });
           return { booking: { ...booking, durationMin }, subscriptionCredits };
         });
-        if (creditBooking) return creditBooking;
+        if (creditBooking) {
+          await notifyBooking({ id, astrologerId: input.astrologerId, callType: input.callType,
+            startsAt: requestedStart, endsAt: Temporal.Instant.from(slot.endsAt), customerName: user.name });
+          return creditBooking;
+        }
       } catch (error) {
         if (isBookingOverlapConstraintError(error)) {
           throw new BookingOverlapError(
@@ -392,7 +397,7 @@ export class DefaultBookingService implements BookingService {
 
       if (pricePaise === 0) {
         try {
-          return await this.repository.transaction(async (transaction) => {
+          const freePackBooking = await this.repository.transaction(async (transaction) => {
             await transaction.expireElapsedHolds(input.astrologerId, now);
             const subscriptionCredits = await transaction.addSubscriptionPackAndConsume(
               userId,
@@ -413,6 +418,9 @@ export class DefaultBookingService implements BookingService {
             });
             return { booking: { ...booking, durationMin }, subscriptionCredits };
           });
+          await notifyBooking({ id, astrologerId: input.astrologerId, callType: input.callType,
+            startsAt: requestedStart, endsAt: Temporal.Instant.from(slot.endsAt), customerName: user.name });
+          return freePackBooking;
         } catch (error) {
           if (isBookingOverlapConstraintError(error)) {
             throw new BookingOverlapError(
@@ -469,6 +477,10 @@ export class DefaultBookingService implements BookingService {
         return { ...created, durationMin };
       });
 
+      if (booking.status === "confirmed") {
+        await notifyBooking({ id, astrologerId: input.astrologerId, callType: input.callType,
+          startsAt: requestedStart, endsAt: Temporal.Instant.from(slot.endsAt), customerName: user.name });
+      }
       return {
         booking,
         ...(order && holdExpiresAt ? {

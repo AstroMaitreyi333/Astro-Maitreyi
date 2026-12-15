@@ -178,9 +178,15 @@ describe.runIf(runOnNeonBranch)("DatabaseBlogService on an isolated Neon branch"
     });
 
     const availability = new DatabaseAvailabilityService();
-    await availability.saveAvailability(astrologerId, { date: "2030-01-02", hours: [{ startTime: "11:00", endTime: "12:00" }] });
-    expect((await availability.getAvailability(astrologerId, "2030-01-02")).hours).toEqual([{ startTime: "11:00", endTime: "12:00" }]);
-    expect((await availability.getAvailability(astrologerId, "2030-01-03")).hours).toEqual([]);
+    await availability.saveAvailability(astrologerId, { date: "2030-01-02", hours: {
+      normal: [{ startTime: "11:00", endTime: "12:00" }], urgent: [], subscription: [],
+    } });
+    expect((await availability.getAvailability(astrologerId, "2030-01-02")).hours).toEqual({
+      normal: [{ startTime: "11:00", endTime: "12:00" }], urgent: [], subscription: [],
+    });
+    expect((await availability.getAvailability(astrologerId, "2030-01-03")).hours).toEqual({
+      normal: [], urgent: [], subscription: [],
+    });
   });
 
   it("expires every elapsed payment hold in one bulk update", async () => {
