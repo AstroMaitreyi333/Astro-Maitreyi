@@ -228,7 +228,7 @@ function App() {
     <Routes>
       <Route element={<UserShell />}>
         <Route index element={<HomePage />} />
-        <Route path="sign-in" element={<section className="screen reading-screen"><UserSignIn description="Sign in to book a consultation and manage your profile." returnTo="/settings" /></section>} />
+        <Route path="sign-in" element={<section className="screen reading-screen"><UserSignIn description="Sign in to book a consultation and manage your profile." returnTo="/" /></section>} />
         <Route path="join" element={<JoinPage />} />
         <Route path="panchang" element={<Suspense fallback={<p className="screen" role="status">Loading Panchang…</p>}><PanchangPage /></Suspense>} />
         <Route path="history" element={<HistoryPage />} />

@@ -151,6 +151,29 @@ The app runs as one Node process behind one trusted HTTPS proxy. The proxy must 
 
 Schedule `npm --prefix backend run media:cleanup` daily with production credentials. It removes unreferenced media older than 24 hours. Regenerate PWA icons with `npm --prefix frontend run generate:pwa-assets` after changing the brand source.
 
+## Render testing deployment
+
+`render.yaml` defines one free Node web service in Singapore. It serves the built React frontend and the Express API from the same origin, with the existing Neon database and Cloudflare R2 storage. `.node-version` selects Node 24. Free instances sleep after 15 minutes without traffic and can take about a minute to wake; use an always-on instance before client launch.
+
+Create a Blueprint from the client GitHub repository, or create a Web Service manually with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Branch | `main` |
+| Root directory | Leave blank |
+| Region / instance | Singapore / Free |
+| Build command | `npm ci --include=dev && npm ci --prefix backend --include=dev && npm ci --prefix frontend --include=dev && npm run build` |
+| Start command | `npm run db:migrate && npm start` |
+| Health check | `/api/health` |
+
+Supply the prompted environment values from your private configuration. Set `APP_ORIGIN` to the actual HTTPS Render URL with no trailing slash, and set both Google client ID variables to the same value before building. Use Razorpay test keys for this test deployment. Render provides `PORT`; do not copy the local port. Migrations run before startup because free services do not support a separate pre-deploy command. The database is already seeded; do not create demo data or seed automatically on each deployment.
+
+The Blueprint uses managed TURN username/credential variables. If your TURN provider uses a shared secret instead, set `TURN_SECRET` and leave `TURN_USERNAME` and `TURN_CREDENTIAL` empty. No persistent Render disk is needed because media is in R2 and application data is in Neon.
+
+Authorize the Render origin in Google OAuth and configure the test Razorpay webhook at `<origin>/api/razorpay/webhook`. After deployment, verify `/api/health/db`, owner login, public pricing, media uploads and a call between two real devices. The health check intentionally checks process liveness; the database endpoint is available for deployment diagnostics.
+
+Render documentation: [Node deployment](https://render.com/docs/deploy-node-express-app), [free instance limits](https://render.com/docs/free), [Blueprint configuration](https://render.com/docs/blueprint-spec).
+
 ## Operational notes
 
 - Call reminders require HTTPS and notification permission. On iPhone/iPad (iOS/iPadOS 16.4 or later), open the site in Safari, use Share > Add to Home Screen, open that app, sign in and enable call notifications. HTTP addresses used for local phone testing cannot enable notifications.
